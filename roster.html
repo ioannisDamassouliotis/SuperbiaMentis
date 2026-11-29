@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Superbia Mentis — Streamer Roster</title>
+  <meta name="description" content="Meet the Superbia Mentis Twitch streamer roster: Dets, Biller, Bunnyvixeh, BAZ1NGA, and howlingW." />
+  <link rel="icon" type="image/png" href="SMlogo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body class="page-roster">
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Dynamic ambient SM backdrop that smoothly shifts accent hues per streamer -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--primary" id="orbPrimary"></div>
+    <div class="ambient-orb ambient-orb--secondary" id="orbSecondary"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-vignette"></div>
+  </div>
+
+  <!-- Shared floating navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a href="index.html" class="brand" aria-label="Superbia Mentis Home">
+        <img src="SMlogo.png" alt="Superbia Mentis Logo" class="brand__logo" />
+        <span class="brand__name">SUPERBIA <span>MENTIS</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="site-nav__link">Home</a>
+        <a href="gaming-reviews.html" class="site-nav__link">Gaming Reviews</a>
+        <a href="tech-reviews.html" class="site-nav__link">Tech Reviews</a>
+        <a href="articles.html" class="site-nav__link">Articles</a>
+        <a href="roster.html" class="site-nav__link is-current">Roster</a>
+      </nav>
+
+      <a href="#" class="btn btn--nav" id="navTwitchBtn" target="_blank" rel="noopener noreferrer">
+        <svg class="icon-twitch" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.265 3 3 6.236v13.223h4.502V21l2.531 1.541h2.25l1.969-1.541h3.094L21 17.345V3H4.265zm14.906 13.485-2.812 2.812h-4.5l-2.391 2.391v-2.391H5.812V4.828h13.359v11.657zM15.375 8.203h1.828v5.203h-1.828V8.203zm-4.922 0h1.828v5.203h-1.828V8.203z"/></svg>
+        <span>SM Channel</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Right-side vertical roster indicator rail -->
+  <aside class="roster-rail" id="rosterRail" aria-label="Section progress navigation"></aside>
+
+  <main>
+    <!-- HERO & ABOUT US SECTION -->
+    <section class="hero section-track" id="hero" data-section-id="hero" data-label="SM" data-accent-a="#67D7FF" data-accent-b="#9B5CF6">
+      <div class="hero__inner">
+        <div class="hero__emblem-wrap" id="heroEmblem">
+          <div class="hero__emblem-halo" aria-hidden="true"></div>
+          <div class="hero__emblem-ring" aria-hidden="true"></div>
+          <img src="SMlogo.png" alt="Superbia Mentis Emblem" class="hero__logo" />
+        </div>
+
+        <div class="hero__content">
+          <div class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            <span id="heroEyebrow">SUPERBIA MENTIS ROSTER</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="gradient-text">SUPERBIA MENTIS</span>
+          </h1>
+
+          <p class="hero__lead" id="heroLead"></p>
+
+          <div class="about-card">
+            <div class="about-card__label">ABOUT US</div>
+            <p class="about-card__text" id="heroAbout"></p>
+          </div>
+
+          <div class="hero__actions">
+            <a href="#roster" class="btn btn--primary">
+              <span>Meet the Streamers</span>
+              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0-6-6m6 6 6-6" />
+              </svg>
+            </a>
+            <a href="#" class="btn btn--ghost" id="heroTwitchBtn" target="_blank" rel="noopener noreferrer">
+              <svg class="icon-twitch" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.265 3 3 6.236v13.223h4.502V21l2.531 1.541h2.25l1.969-1.541h3.094L21 17.345V3H4.265zm14.906 13.485-2.812 2.812h-4.5l-2.391 2.391v-2.391H5.812V4.828h13.359v11.657zM15.375 8.203h1.828v5.203h-1.828V8.203zm-4.922 0h1.828v5.203h-1.828V8.203z"/></svg>
+              <span>Follow Superbia Mentis</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#roster" class="scroll-cue" aria-label="Scroll down to reveal streamers">
+        <span class="scroll-cue__text">SCROLL TO REVEAL THE ROSTER</span>
+        <span class="scroll-cue__mouse">
+          <span class="scroll-cue__wheel"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- ROSTER INTRO DIVIDER -->
+    <div class="roster-banner" id="roster">
+      <div class="roster-banner__line"></div>
+      <div class="roster-banner__pill">THE COLLECTIVE · 05 CREATORS</div>
+      <div class="roster-banner__line"></div>
+    </div>
+
+    <!-- VERTICAL SCROLL-REVEAL STREAMER SECTIONS (populated cleanly from config.js) -->
+    <div class="streamers-stack" id="streamersStack"></div>
+
+    <!-- WRAP-UP / COMMUNITY CTA SECTION -->
+    <section class="outro section-track" id="join" data-section-id="join" data-label="Join" data-accent-a="#67D7FF" data-accent-b="#9B5CF6">
+      <div class="outro__card">
+        <div class="outro__glow" aria-hidden="true"></div>
+
+        <img src="SMlogo.png" alt="Superbia Mentis" class="outro__logo" />
+
+        <div class="eyebrow eyebrow--center">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          <span>ALL TOGETHER ON ONE CHANNEL</span>
+        </div>
+
+        <h2 class="outro__title">
+          Five Streamers.<br />
+          <span class="gradient-text">One Unstoppable Squad.</span>
+        </h2>
+
+        <p class="outro__text" id="outroText"></p>
+
+        <!-- Quick-jump squad strip -->
+        <div class="squad-strip" id="squadStrip" aria-label="Jump to a streamer"></div>
+
+        <div class="outro__actions">
+          <a href="#" class="btn btn--primary btn--lg" id="outroTwitchBtn" target="_blank" rel="noopener noreferrer">
+            <svg class="icon-twitch" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.265 3 3 6.236v13.223h4.502V21l2.531 1.541h2.25l1.969-1.541h3.094L21 17.345V3H4.265zm14.906 13.485-2.812 2.812h-4.5l-2.391 2.391v-2.391H5.812V4.828h13.359v11.657zM15.375 8.203h1.828v5.203h-1.828V8.203zm-4.922 0h1.828v5.203h-1.828V8.203z"/></svg>
+            <span>Watch Superbia Mentis Live</span>
+          </a>
+          <a href="#" class="btn btn--ghost btn--lg" id="outroDiscordBtn" target="_blank" rel="noopener noreferrer">
+            <svg class="icon-discord" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+            <span>Join the Community</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <img src="SMlogo.png" alt="SM" />
+        <span>Superbia Mentis</span>
+      </div>
+      <div class="site-footer__links">
+        <a href="index.html">Home</a>
+        <a href="gaming-reviews.html">Gaming Reviews</a>
+        <a href="tech-reviews.html">Tech Reviews</a>
+        <a href="articles.html">Articles</a>
+      </div>
+      <a href="#hero" class="site-footer__top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="config.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>

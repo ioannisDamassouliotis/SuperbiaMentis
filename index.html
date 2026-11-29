@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Superbia Mentis — Gaming Reviews, Tech &amp; Streamer Collective</title>
+  <meta name="description" content="Welcome to Superbia Mentis — gaming reviews, tech hardware breakdowns, editorial articles, and our Twitch streamer roster." />
+  <link rel="icon" type="image/png" href="SMlogo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body class="page-home">
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Ambient SM background -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--primary"></div>
+    <div class="ambient-orb ambient-orb--secondary"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-vignette"></div>
+  </div>
+
+  <!-- Shared floating navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a href="index.html" class="brand" aria-label="Superbia Mentis Home">
+        <img src="SMlogo.png" alt="Superbia Mentis Logo" class="brand__logo" />
+        <span class="brand__name">SUPERBIA <span>MENTIS</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="site-nav__link is-current">Home</a>
+        <a href="gaming-reviews.html" class="site-nav__link">Gaming Reviews</a>
+        <a href="tech-reviews.html" class="site-nav__link">Tech Reviews</a>
+        <a href="articles.html" class="site-nav__link">Articles</a>
+        <a href="roster.html" class="site-nav__link">Roster</a>
+      </nav>
+
+      <a href="#" class="btn btn--nav" id="navTwitchBtn" target="_blank" rel="noopener noreferrer">
+        <svg class="icon-twitch" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.265 3 3 6.236v13.223h4.502V21l2.531 1.541h2.25l1.969-1.541h3.094L21 17.345V3H4.265zm14.906 13.485-2.812 2.812h-4.5l-2.391 2.391v-2.391H5.812V4.828h13.359v11.657zM15.375 8.203h1.828v5.203h-1.828V8.203zm-4.922 0h1.828v5.203h-1.828V8.203z"/></svg>
+        <span>SM Channel</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- FULL-BLEED CINEMATIC VIDEO HERO -->
+    <section class="video-hero" id="welcome">
+      <!-- Animated fallback visual active until hero-clip.mp4 is dropped into the folder -->
+      <div class="video-hero__fallback" aria-hidden="true">
+        <div class="video-hero__beam video-hero__beam--a"></div>
+        <div class="video-hero__beam video-hero__beam--b"></div>
+        <div class="video-hero__scanlines"></div>
+      </div>
+
+      <!-- Ready-to-drop 10s highlight clip slot (drop hero-clip.mp4 into SMsite folder) -->
+      <video
+        class="video-hero__media"
+        id="heroVideo"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      ></video>
+
+      <!-- Editorial dark vignette overlay for crisp text legibility -->
+      <div class="video-hero__overlay" aria-hidden="true"></div>
+
+      <div class="video-hero__content">
+        <div class="video-hero__crest">
+          <img src="SMlogo.png" alt="Superbia Mentis Emblem" class="video-hero__logo" />
+        </div>
+
+        <div class="eyebrow eyebrow--center">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          <span id="homeEyebrow">REVIEWS · HARDWARE · ARTICLES · STREAMERS</span>
+        </div>
+
+        <h1 class="video-hero__title">
+          Welcome to <br />
+          <span class="gradient-text">Superbia Mentis</span>
+        </h1>
+
+        <p class="video-hero__lead" id="homeLead"></p>
+
+        <div class="video-hero__actions">
+          <a href="#explore" class="btn btn--primary btn--lg" id="scrollMoreBtn">
+            <span>Scroll down to see more</span>
+            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0-6-6m6 6 6-6" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Subtle clip-slot status hint (hides automatically once hero-clip.mp4 loads) -->
+        <div class="video-slot-badge" id="videoSlotBadge">
+          <span class="video-slot-badge__dot" aria-hidden="true"></span>
+          <span>10s Highlight Reel Slot Ready · Drop <code>hero-clip.mp4</code> in folder</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- G2-STYLE 4-CARD SHOWCASE SECTION -->
+    <section class="hub-section" id="explore">
+      <div class="hub-section__inner">
+        <div class="hub-header">
+          <div class="eyebrow eyebrow--center">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            <span>EXPLORE SUPERBIA MENTIS</span>
+          </div>
+          <p class="hub-header__intro" id="homeHubIntro"></p>
+        </div>
+
+        <!-- 4 G2-style portrait cards populated from config.js -->
+        <div class="g2-grid" id="g2Grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <img src="SMlogo.png" alt="SM" />
+        <span>Superbia Mentis</span>
+      </div>
+      <div class="site-footer__links">
+        <a href="gaming-reviews.html">Gaming Reviews</a>
+        <a href="tech-reviews.html">Tech Reviews</a>
+        <a href="articles.html">Articles</a>
+        <a href="roster.html">Roster</a>
+      </div>
+      <a href="#welcome" class="site-footer__top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="config.js?v=4"></script>
+  <script src="home.js?v=4"></script>
+</body>
+</html>

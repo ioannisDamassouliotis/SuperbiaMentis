@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Superbia Mentis — Article</title>
+  <link rel="icon" type="image/png" href="SMlogo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body class="page-post">
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollProgressBar"></div></div>
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--primary"></div>
+    <div class="ambient-orb ambient-orb--secondary"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-vignette"></div>
+  </div>
+
+  <!-- Shared trapezoid top navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a href="index.html" class="brand" aria-label="Superbia Mentis Home">
+        <img src="SMlogo.png" alt="Superbia Mentis Logo" class="brand__logo" />
+        <span class="brand__name">SUPERBIA <span>MENTIS</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="site-nav__link">Home</a>
+        <a href="gaming-reviews.html" class="site-nav__link" data-nav-section="gaming-reviews">Gaming Reviews</a>
+        <a href="tech-reviews.html" class="site-nav__link" data-nav-section="tech-reviews">Tech Reviews</a>
+        <a href="articles.html" class="site-nav__link" data-nav-section="articles">Articles</a>
+        <a href="roster.html" class="site-nav__link">Roster</a>
+      </nav>
+      <a href="#" class="btn btn--nav" id="navTwitchBtn" target="_blank" rel="noopener noreferrer">
+        <svg class="icon-twitch" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.265 3 3 6.236v13.223h4.502V21l2.531 1.541h2.25l1.969-1.541h3.094L21 17.345V3H4.265zm14.906 13.485-2.812 2.812h-4.5l-2.391 2.391v-2.391H5.812V4.828h13.359v11.657zM15.375 8.203h1.828v5.203h-1.828V8.203zm-4.922 0h1.828v5.203h-1.828V8.203z"/></svg>
+        <span>SM Channel</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="post-page">
+    <article class="article-shell" id="articleShell">
+      <div class="article-top-bar">
+        <a href="index.html#explore" class="back-link" id="postBackLink">← Back</a>
+        <button type="button" class="btn btn--ghost btn--sm" id="sharePostBtn">
+          <span>Copy Link</span>
+        </button>
+      </div>
+
+      <header class="article-header">
+        <div class="article-badges">
+          <span class="article-section-pill" id="postSectionPill"></span>
+          <span class="article-cat-pill" id="postCategoryPill"></span>
+        </div>
+
+        <h1 class="article-title" id="postTitle">Loading...</h1>
+        <p class="article-excerpt" id="postExcerpt"></p>
+
+        <div class="article-meta-row">
+          <div class="article-author" id="postMeta"></div>
+          <div class="article-score-box" id="postScoreBox" hidden>
+            <span class="article-score-box__label">SM SCORE</span>
+            <div class="article-score-box__value"><span id="postScoreValue"></span><small>/10</small></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="article-cover" id="postCoverWrap">
+        <img id="postCoverImg" src="" alt="" />
+      </div>
+
+      <div class="article-body" id="postBody"></div>
+
+      <!-- Optional verdict callout box for reviews -->
+      <aside class="verdict-box" id="verdictBox" hidden>
+        <div class="verdict-box__left">
+          <span class="verdict-box__eyebrow">FINAL VERDICT</span>
+          <p class="verdict-box__text" id="verdictText"></p>
+        </div>
+        <div class="verdict-box__score">
+          <span id="verdictScore"></span><small>/10</small>
+        </div>
+      </aside>
+    </article>
+
+    <!-- More posts from this section -->
+    <section class="related-section" id="relatedSection" hidden>
+      <div class="related-section__header">
+        <h2 class="related-section__title" id="relatedTitle">More from Superbia Mentis</h2>
+        <a href="index.html#explore" class="back-link" id="relatedAllLink">View all →</a>
+      </div>
+      <div class="post-grid" id="relatedGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand"><img src="SMlogo.png" alt="SM" /><span>Superbia Mentis</span></div>
+      <div class="site-footer__links">
+        <a href="index.html">Home</a>
+        <a href="gaming-reviews.html">Gaming Reviews</a>
+        <a href="tech-reviews.html">Tech Reviews</a>
+        <a href="articles.html">Articles</a>
+        <a href="roster.html">Roster</a>
+      </div>
+      <a href="#" class="site-footer__top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="config.js?v=5"></script>
+  <script src="sanity.js?v=5"></script>
+  <script src="post.js?v=5"></script>
+</body>
+</html>

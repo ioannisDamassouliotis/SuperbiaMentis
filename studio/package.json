@@ -1,0 +1,17 @@
+{
+  "name": "superbia-mentis-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Superbia Mentis Sanity Studio — Non-technical writer dashboard for Gaming Reviews, Tech Reviews, and Articles",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sanity": "^3.70.0",
+    "styled-components": "^6.1.13"
+  }
+}

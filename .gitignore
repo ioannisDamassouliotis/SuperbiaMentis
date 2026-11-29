@@ -1,0 +1,14 @@
+# Dependencies & Sanity Studio build artifacts
+node_modules/
+studio/node_modules/
+studio/dist/
+studio/.sanity/
+
+# Environment & secrets
+.env
+.env.*
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.log
