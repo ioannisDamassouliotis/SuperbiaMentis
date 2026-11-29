@@ -12,6 +12,7 @@ export const AUTHOR_ALIASES = {
   // "bunny.email@gmail.com": "Bunnyvixeh",
   // "baz.email@gmail.com": "BAZ1NGA",
   // "howling.email@gmail.com": "howlingW",
+  // "evelina.email@gmail.com": "ev3liinaa",
 };
 
 export function resolveAuthor(context) {

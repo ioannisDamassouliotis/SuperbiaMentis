@@ -35,6 +35,16 @@
      2. RENDER STREAMER VERTICAL REVEAL SECTIONS + SQUAD STRIP
      ------------------------------------------------------------------------ */
   function buildLogoMarkup(streamer) {
+    if (!streamer.logo || streamer.logoStyle === "placeholder") {
+      const initials = streamer.monogram || streamer.name.slice(0, 2).toUpperCase();
+      return `
+        <div class="streamer-logo-frame--placeholder" aria-label="${streamer.name} emblem placeholder">
+          <div class="placeholder-crest__ring" aria-hidden="true"></div>
+          <span class="placeholder-crest__initials">${initials}</span>
+          <span class="placeholder-crest__sub">${streamer.displayTag || streamer.name}</span>
+        </div>
+      `;
+    }
     const encodedSrc = encodeURI(streamer.logo);
     if (streamer.logoStyle === "framed-crop") {
       return `
@@ -119,19 +129,27 @@
       const chip = document.createElement("a");
       chip.href = `#${streamer.id}`;
       chip.className = "squad-chip";
-      const avatarMod =
-        streamer.logoStyle === "framed-crop"
-          ? " squad-chip__avatar--crop"
-          : streamer.logoStyle === "moonlit-crest"
-          ? " squad-chip__avatar--light"
-          : "";
+      if (!streamer.logo || streamer.logoStyle === "placeholder") {
+        const initials = streamer.monogram || streamer.name.slice(0, 2).toUpperCase();
+        chip.innerHTML = `
+          <span class="squad-chip__avatar squad-chip__avatar--placeholder">${initials}</span>
+          <span>${streamer.name}</span>
+        `;
+      } else {
+        const avatarMod =
+          streamer.logoStyle === "framed-crop"
+            ? " squad-chip__avatar--crop"
+            : streamer.logoStyle === "moonlit-crest"
+            ? " squad-chip__avatar--light"
+            : "";
 
-      chip.innerHTML = `
-        <span class="squad-chip__avatar${avatarMod}">
-          <img src="${encodeURI(streamer.logo)}" alt="" loading="lazy" />
-        </span>
-        <span>${streamer.name}</span>
-      `;
+        chip.innerHTML = `
+          <span class="squad-chip__avatar${avatarMod}">
+            <img src="${encodeURI(streamer.logo)}" alt="" loading="lazy" />
+          </span>
+          <span>${streamer.name}</span>
+        `;
+      }
       stripFragment.appendChild(chip);
     });
 

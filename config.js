@@ -19,22 +19,33 @@ const SITE_CONFIG = {
     useCdn: true,
   },
 
+  /**
+   * TWITCH "NOW LIVE" HEADER CHECKER (Cloudflare Worker)
+   * Paste your deployed Cloudflare Worker URL below (e.g. "https://sm-twitch-live.yourname.workers.dev")
+   * to automatically expand the top-bar "SM Channel" button with a pulsing red dot + "NOW LIVE".
+   */
+  twitchLive: {
+    channel: "superbiamentis",
+    endpointUrl: "https://sm-twitch-live.ioannisdamassouliotis.workers.dev",
+    pollIntervalMs: 60000,
+  },
+
   collective: {
     name: "Superbia Mentis",
     eyebrow: "TWITCH STREAMER COLLECTIVE",
     heroVideoFile: "hero-clip.mp4", // Drop your 10s highlight clip in the SMsite folder with this filename!
-    homeWelcomeEyebrow: "REVIEWS · HARDWARE · ARTICLES · STREAMERS",
+    homeWelcomeEyebrow: "REVIEWS · HARDWARE · ARTICLES",
     homeWelcomeTitle: "Welcome to Superbia Mentis",
     homeWelcomeLead:
       "Honest game reviews, creator-tested tech breakdowns, deep-dive gaming articles, and live team chaos—built by streamers for players.",
     homeHubIntro:
-      "A creator-driven hub built to cut through the noise. Dive into unfiltered game verdicts, battle-tested gear reviews, sharp gaming essays, and the five Twitch streamers behind the Superbia Mentis channel.",
+      "A creator-driven hub built to cut through the noise. Dive into unfiltered game verdicts, battle-tested gear reviews, sharp gaming essays, and the six Twitch streamers behind the Superbia Mentis channel.",
     lead: "A streamer community built by streamers—bringing distinct voices together for unforgettable team broadcasts.",
     aboutUs:
       "Superbia Mentis was born from a simple idea: streaming is better together. We're a tight-knit crew of individual Twitch creators who team up on the Superbia Mentis channel to host collaborative events, chaotic co-op nights, tournaments, and community-first live shows. Every creator brings their own spark—and together, we turn every stream into an event.",
     outroText:
       "Catch our individual streams throughout the week, then tune in to the Superbia Mentis channel when the whole roster links up for full-squad chaos, special events, and community nights.",
-    twitchUrl: "https://www.twitch.tv/superbiamentis_dummy",
+    twitchUrl: "https://www.twitch.tv/superbiamentis",
     discordUrl: "https://discord.gg/superbiamentis_dummy",
   },
 
@@ -83,7 +94,7 @@ const SITE_CONFIG = {
       index: "04",
       title: "MEET THE ROSTER",
       badge: "THE SQUAD",
-      tagline: "Five Twitch creators uniting for team nights on Superbia Mentis.",
+      tagline: "Six Twitch creators uniting for team nights on Superbia Mentis.",
       cta: "Meet the Creators",
       href: "roster.html",
       image: "assets/card-roster.jpg",
@@ -93,7 +104,7 @@ const SITE_CONFIG = {
   ],
 
   /**
-   * Streamer order: Dets -> Biller -> Bunnyvixeh -> BAZ1NGA -> howlingW
+   * Streamer order: Dets -> Biller -> Bunnyvixeh -> BAZ1NGA -> howlingW -> ev3liinaa
    */
   streamers: [
     {
@@ -101,11 +112,11 @@ const SITE_CONFIG = {
       index: "01",
       name: "Dets",
       displayTag: "MR. DETS",
-      handle: "@mr_dets",
+      handle: "@mrdets",
       role: "Cool-Headed Clutch & Banter",
       logo: "detsLOGO.png",
       logoStyle: "transparent",
-      twitchUrl: "https://www.twitch.tv/mrdets_dummy",
+      twitchUrl: "https://www.twitch.tv/mrdets",
       accentA: "#38BDF8",
       accentB: "#D946EF",
       bio: "Always locked in with the headphones on and a comeback ready, Dets brings effortless composure, sharp instincts, and top-tier banter to every lobby. Whether he's clutching high-pressure rounds or keeping the squad laughing through late-night sessions, you can count on chill vibes paired with competitive edge.",
@@ -116,11 +127,11 @@ const SITE_CONFIG = {
       index: "02",
       name: "Biller",
       displayTag: "BILLER",
-      handle: "@biller",
+      handle: "@biller13",
       role: "Tactical Chaos & Outplays",
       logo: "billerLogo.png",
       logoStyle: "transparent",
-      twitchUrl: "https://www.twitch.tv/biller_dummy",
+      twitchUrl: "https://www.twitch.tv/biller13",
       accentA: "#22D3EE",
       accentB: "#F97316",
       bio: "Sharp as a fox and twice as unpredictable, Biller thrives where strategy meets pure instinct. Expect clever plays, high-tempo gameplay, and fearless calls that flip matches on their head. When Superbia Mentis needs a wildcard who can turn a lost round into a highlight clip, Biller is already two steps ahead.",
@@ -135,7 +146,7 @@ const SITE_CONFIG = {
       role: "Cozy Energy & Community Heart",
       logo: "BunnyLogo.png",
       logoStyle: "transparent",
-      twitchUrl: "https://www.twitch.tv/bunnyvixeh_dummy",
+      twitchUrl: "https://www.twitch.tv/bunnyvixeh",
       accentA: "#5EEAD4",
       accentB: "#9B5CF6",
       bio: "Bright, welcoming, and endlessly fun to hang out with, Bunnyvixeh turns every broadcast into the warmest corner of Twitch. Mixing genuine laughs, interactive chat moments, and sneaky competitive spirit during team nights, she's the spark that makes newcomers feel like part of the crew from minute one.",
@@ -146,11 +157,11 @@ const SITE_CONFIG = {
       index: "04",
       name: "BAZ1NGA",
       displayTag: "BAZ1NGA",
-      handle: "@baz1nga",
+      handle: "@baz1nga_1",
       role: "Full-Throttle Gaming Zone",
       logo: "bazlogo.png",
       logoStyle: "framed-crop",
-      twitchUrl: "https://www.twitch.tv/baz1nga_dummy",
+      twitchUrl: "https://www.twitch.tv/baz1nga_1",
       accentA: "#67D7FF",
       accentB: "#FF3355",
       bio: "Step straight into the Gaming Zone—BAZ1NGA brings relentless firepower, neon-soaked energy, and zero-hesitation action to every stream. From intense shooters to adrenaline-fueled team showdowns, BAZ1NGA keeps the pace dialed all the way up and the hype rolling from intro to raid.",
@@ -159,17 +170,33 @@ const SITE_CONFIG = {
     {
       id: "howlingw",
       index: "05",
-      name: "howlingW",
+      name: "HowlingW",
       displayTag: "HOWLINGW",
-      handle: "@howlingw",
+      handle: "@howling_w",
       role: "Midnight Atmosphere & Pack Spirit",
       logo: "Howling logo.png",
       logoStyle: "moonlit-crest",
-      twitchUrl: "https://www.twitch.tv/howlingw_dummy",
+      twitchUrl: "https://www.twitch.tv/howling_w",
       accentA: "#7DD3FC",
       accentB: "#7C3AED",
       bio: "Guided by starlight and backed by pack loyalty, howlingW brings an atmospheric, immersive vibe to the Superbia Mentis roster. Balancing thoughtful storytelling, focused gameplay, and rock-solid teamwork, howlingW rounds out the crew with a signature calm that comes alive when the pack runs together.",
       tags: ["Story & Variety", "Night Owl", "Team Anchor"],
+    },
+    {
+      id: "ev3liinaa",
+      index: "06",
+      name: "ev3liinaa",
+      displayTag: "EV3LIINAA",
+      handle: "@ev3liinaa",
+      role: "Magnetic Energy & Clutch Spark",
+      logo: "", // Drop her logo file into SMsite, put filename here & set logoStyle: "transparent"
+      logoStyle: "placeholder",
+      monogram: "EV",
+      twitchUrl: "https://www.twitch.tv/ev3liinaa",
+      accentA: "#F472B6",
+      accentB: "#9B5CF6",
+      bio: "Bringing fresh electricity and effortless charm to the Superbia Mentis lineup, ev3liinaa blends sharp gameplay with engaging, non-stop chat chemistry. Whether she's diving into intense multiplayer sessions or turning chaotic squad nights into instant highlights, ev3liinaa brings unmistakable energy every time she goes live.",
+      tags: ["Squad Chaos", "Interactive Chat", "Variety & FPS"],
     },
   ],
 
