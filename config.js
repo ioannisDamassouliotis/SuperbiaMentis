@@ -30,6 +30,18 @@ const SITE_CONFIG = {
     pollIntervalMs: 60000,
   },
 
+  /**
+   * YOUTUBE LATEST UPLOADS (Excludes Livestreams & Shorts via UULF feed)
+   * Automatically served by the /youtube route on your Cloudflare Worker.
+   */
+  youtube: {
+    channelUrl: "https://www.youtube.com/channel/UCxu-jZnqRgnsKU0Nb38H3mQ",
+    channelId: "UCxu-jZnqRgnsKU0Nb38H3mQ",
+    uploadsPlaylistId: "UULFxu-jZnqRgnsKU0Nb38H3mQ",
+    endpointUrl: "https://sm-twitch-live.ioannisdamassouliotis.workers.dev/youtube",
+    maxVideos: 4,
+  },
+
   collective: {
     name: "Superbia Mentis",
     eyebrow: "TWITCH STREAMER COLLECTIVE",

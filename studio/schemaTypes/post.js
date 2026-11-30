@@ -99,6 +99,14 @@ export const postType = defineType({
     }),
 
     defineField({
+      name: "youtubeUrl",
+      title: "YouTube Video URL (Optional)",
+      type: "url",
+      description:
+        "Have a YouTube video for this review or article? Paste the link here (e.g. https://youtu.be/... or https://www.youtube.com/watch?v=...) to embed it right inside the post.",
+    }),
+
+    defineField({
       name: "excerpt",
       title: "Short Summary",
       type: "text",

@@ -81,6 +81,38 @@
     coverImg.src = post.image;
     coverImg.alt = post.title;
 
+    // Optional embedded YouTube video (lite click-to-play facade)
+    const ytId = SanityData.extractYouTubeId(post.youtubeUrl);
+    if (ytId) {
+      const videoWrap = document.getElementById("postVideoWrap");
+      const player = document.getElementById("postVideoPlayer");
+      const extLink = document.getElementById("postVideoExtLink");
+      if (extLink) extLink.href = `https://www.youtube.com/watch?v=${ytId}`;
+
+      const thumbHd = `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`;
+      const thumbFallback = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+
+      player.innerHTML = `
+        <button type="button" class="yt-facade" aria-label="Play video version on YouTube">
+          <img src="${thumbHd}" onerror="this.onerror=null;this.src='${thumbFallback}'" alt="${post.title} video thumbnail" loading="lazy" />
+          <span class="yt-facade__shade" aria-hidden="true"></span>
+          <span class="yt-facade__play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          </span>
+          <span class="yt-facade__pill">PLAY VIDEO</span>
+        </button>
+      `;
+
+      const playBtn = player.querySelector(".yt-facade");
+      if (playBtn) {
+        playBtn.addEventListener("click", () => {
+          player.innerHTML = `<iframe class="yt-iframe" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0" title="${post.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        });
+      }
+
+      videoWrap.hidden = false;
+    }
+
     if (post.score) {
       const scoreBox = document.getElementById("postScoreBox");
       document.getElementById("postScoreValue").textContent = post.score;

@@ -150,8 +150,30 @@ const SanityData = (function () {
       date: formatDate(doc.publishedAt || doc._createdAt),
       readTime: doc.readTime || estimateReadTime(doc.body),
       image: doc.coverImageUrl || defaultImg,
+      youtubeUrl: doc.youtubeUrl || "",
       source: "sanity",
     };
+  }
+
+  function extractYouTubeId(url) {
+    if (!url || typeof url !== "string") return null;
+    const trimmed = url.trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.hostname.includes("youtu.be")) {
+        const id = parsed.pathname.replace(/^\//, "").split("/")[0];
+        return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+      }
+      if (parsed.searchParams.get("v")) {
+        const id = parsed.searchParams.get("v");
+        return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+      }
+      const match = parsed.pathname.match(/\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : null;
+    } catch (_) {
+      return null;
+    }
   }
 
   async function runGroq(query, params) {
@@ -187,6 +209,7 @@ const SanityData = (function () {
     publishedAt,
     readTime,
     excerpt,
+    youtubeUrl,
     "coverImageUrl": coverImage.asset->url,
     body[]{
       ...,
@@ -257,5 +280,6 @@ const SanityData = (function () {
     fetchSectionPosts,
     fetchSinglePost,
     portableTextToHtml,
+    extractYouTubeId,
   };
 })();

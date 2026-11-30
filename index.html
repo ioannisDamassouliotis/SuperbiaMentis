@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body class="page-home">
   <!-- Scroll progress bar -->
@@ -124,6 +124,32 @@
         <div class="g2-grid" id="g2Grid"></div>
       </div>
     </section>
+
+    <!-- LATEST ON YOUTUBE SHOWCASE (Auto-updates regular uploads only, skips livestreams) -->
+    <section class="yt-section" id="youtube">
+      <div class="yt-section__inner">
+        <div class="yt-header">
+          <div class="yt-header__left">
+            <div class="eyebrow">
+              <span class="eyebrow__dot eyebrow__dot--yt" aria-hidden="true"></span>
+              <span>LATEST ON YOUTUBE · REVIEWS &amp; VIDEOS</span>
+            </div>
+            <h2 class="yt-header__title">
+              Watch Our Latest <span class="gradient-text">YouTube Uploads</span>
+            </h2>
+          </div>
+
+          <a href="#" class="btn btn--yt" id="ytSubscribeBtn" target="_blank" rel="noopener noreferrer">
+            <svg class="icon-yt" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span>Subscribe on YouTube</span>
+          </a>
+        </div>
+
+        <div class="yt-stage" id="ytStage">
+          <div class="yt-loading">Loading latest YouTube uploads…</div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -142,8 +168,8 @@
     </div>
   </footer>
 
-  <script src="config.js?v=8"></script>
-  <script src="home.js?v=7"></script>
-  <script src="live-status.js?v=7"></script>
+  <script src="config.js?v=10"></script>
+  <script src="home.js?v=10"></script>
+  <script src="live-status.js?v=10"></script>
 </body>
 </html>

@@ -1,19 +1,142 @@
 /**
- * SUPERBIA MENTIS — TWITCH LIVE STATUS CLOUDFLARE WORKER
- * =======================================================
- * Paste this file into a free Cloudflare Worker (dash.cloudflare.com ->
- * Workers & Pages -> Create -> Start with Hello World -> Edit code).
+ * SUPERBIA MENTIS — TWITCH LIVE & YOUTUBE UPLOADS CLOUDFLARE WORKER
+ * ==================================================================
+ * Paste this file into your Cloudflare Worker (sm-twitch-live) -> Edit code -> Deploy.
  *
- * Add these 2 encrypted Environment Variables (Secrets) in Worker Settings -> Variables & Secrets:
- *   TWITCH_CLIENT_ID      = your Twitch app Client ID (from dev.twitch.tv/console)
- *   TWITCH_CLIENT_SECRET  = your Twitch app Client Secret
+ * Routes:
+ *   GET /          -> Twitch live status for superbiamentis (45s cache)
+ *   GET /youtube   -> Latest regular uploaded YouTube videos via UULF feed,
+ *                     automatically excluding livestreams and Shorts (10m cache)
  *
- * Optional variable:
- *   TWITCH_CHANNEL        = superbiamentis (default)
+ * Required Secrets (already configured in Cloudflare Worker Settings):
+ *   TWITCH_CLIENT_ID
+ *   TWITCH_CLIENT_SECRET
+ *
+ * Optional Variables:
+ *   TWITCH_CHANNEL           = superbiamentis (default)
+ *   YOUTUBE_CHANNEL_ID       = UCxu-jZnqRgnsKU0Nb38H3mQ (default)
  */
+
+const DEFAULT_TWITCH_CHANNEL = "superbiamentis";
+const DEFAULT_YOUTUBE_CHANNEL_ID = "UCxu-jZnqRgnsKU0Nb38H3mQ";
 
 let cachedToken = null;
 let tokenExpiresAt = 0;
+
+function decodeXmlEntities(str) {
+  return String(str || "")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'");
+}
+
+function parseYouTubeAtom(xml, limit) {
+  const entries = [];
+  const entryRegex = /<entry>([\s\S]*?)<\/entry>/g;
+  let match;
+
+  while ((match = entryRegex.exec(xml)) !== null && entries.length < limit) {
+    const block = match[1];
+    const idMatch = block.match(/<yt:videoId>([^<]+)<\/yt:videoId>/);
+    const titleMatch = block.match(/<title>([\s\S]*?)<\/title>/);
+    const pubMatch = block.match(/<published>([^<]+)<\/published>/);
+
+    if (!idMatch) continue;
+    const id = idMatch[1].trim();
+    const title = decodeXmlEntities(titleMatch ? titleMatch[1].trim() : "Superbia Mentis Video");
+    const publishedAt = pubMatch ? pubMatch[1].trim() : null;
+
+    entries.push({
+      id,
+      title,
+      publishedAt,
+      url: `https://www.youtube.com/watch?v=${id}`,
+      thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+      thumbnailHd: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
+    });
+  }
+
+  return entries;
+}
+
+async function handleYouTube(request, env, ctx, corsHeaders) {
+  const url = new URL(request.url);
+  const channelId = (url.searchParams.get("channelId") || env.YOUTUBE_CHANNEL_ID || DEFAULT_YOUTUBE_CHANNEL_ID).trim();
+  const customPlaylistId = (url.searchParams.get("playlistId") || "").trim();
+  const limit = Math.min(Math.max(parseInt(url.searchParams.get("limit") || "4", 10) || 4, 1), 10);
+
+  // Convert UC... -> UULF... (Uploads Long Format: excludes livestreams & Shorts automatically!)
+  const uploadsPlaylistId =
+    customPlaylistId ||
+    (channelId.startsWith("UC") ? `UULF${channelId.slice(2)}` : channelId);
+
+  const cache = caches.default;
+  const cacheKey = new Request(`https://sm-youtube-cache.local/${uploadsPlaylistId}/${limit}`);
+  const cached = await cache.match(cacheKey);
+  if (cached) {
+    return new Response(cached.body, {
+      status: cached.status,
+      headers: { ...corsHeaders, "X-Cache": "HIT" },
+    });
+  }
+
+  try {
+    let feedUrl = `https://www.youtube.com/feeds/videos.xml?playlist_id=${encodeURIComponent(uploadsPlaylistId)}`;
+    let feedRes = await fetch(feedUrl, {
+      headers: { "User-Agent": "SuperbiaMentis-Site/1.0" },
+    });
+    let feedMode = customPlaylistId ? "playlist" : "uploads-only";
+
+    // Graceful fallback if channel has no UULF playlist yet
+    if (!feedRes.ok && !customPlaylistId && channelId.startsWith("UC")) {
+      feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`;
+      feedRes = await fetch(feedUrl, {
+        headers: { "User-Agent": "SuperbiaMentis-Site/1.0" },
+      });
+      feedMode = "channel-fallback";
+    }
+
+    if (!feedRes.ok) {
+      throw new Error(`YouTube feed returned ${feedRes.status}`);
+    }
+
+    const xml = await feedRes.text();
+    const videos = parseYouTubeAtom(xml, limit);
+
+    const payload = {
+      channelId,
+      channelUrl: `https://www.youtube.com/channel/${channelId}`,
+      playlistId: uploadsPlaylistId,
+      mode: feedMode,
+      videos,
+    };
+
+    const response = new Response(JSON.stringify(payload), {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Cache-Control": "public, max-age=600",
+        "X-Cache": "MISS",
+      },
+    });
+
+    ctx.waitUntil(cache.put(cacheKey, response.clone()));
+    return response;
+  } catch (err) {
+    return new Response(
+      JSON.stringify({
+        channelId,
+        channelUrl: `https://www.youtube.com/channel/${channelId}`,
+        videos: [],
+        error: err.message,
+      }),
+      { status: 200, headers: corsHeaders }
+    );
+  }
+}
 
 async function getTwitchAppToken(env) {
   const now = Date.now();
@@ -41,6 +164,81 @@ async function getTwitchAppToken(env) {
   return cachedToken;
 }
 
+async function handleTwitchLive(request, env, ctx, corsHeaders) {
+  const url = new URL(request.url);
+  const channel = (url.searchParams.get("channel") || env.TWITCH_CHANNEL || DEFAULT_TWITCH_CHANNEL)
+    .trim()
+    .toLowerCase();
+
+  if (!env.TWITCH_CLIENT_ID || !env.TWITCH_CLIENT_SECRET) {
+    return new Response(
+      JSON.stringify({ live: false, channel, error: "Missing Twitch secrets" }),
+      { status: 500, headers: corsHeaders }
+    );
+  }
+
+  const cache = caches.default;
+  const cacheKey = new Request(`https://sm-twitch-live-cache.local/${channel}`);
+  const cached = await cache.match(cacheKey);
+  if (cached) {
+    return new Response(cached.body, {
+      status: cached.status,
+      headers: { ...corsHeaders, "X-Cache": "HIT" },
+    });
+  }
+
+  try {
+    const token = await getTwitchAppToken(env);
+    const streamRes = await fetch(
+      `https://api.twitch.tv/helix/streams?user_login=${encodeURIComponent(channel)}`,
+      {
+        headers: {
+          "Client-Id": env.TWITCH_CLIENT_ID,
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    if (!streamRes.ok) {
+      throw new Error(`Twitch Helix failed (${streamRes.status})`);
+    }
+
+    const streamJson = await streamRes.json();
+    const stream = Array.isArray(streamJson.data) && streamJson.data[0] ? streamJson.data[0] : null;
+
+    const payload = stream
+      ? {
+          live: true,
+          channel,
+          title: stream.title || "",
+          game: stream.game_name || "",
+          viewers: stream.viewer_count || 0,
+          startedAt: stream.started_at || null,
+        }
+      : {
+          live: false,
+          channel,
+        };
+
+    const response = new Response(JSON.stringify(payload), {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Cache-Control": "public, max-age=45",
+        "X-Cache": "MISS",
+      },
+    });
+
+    ctx.waitUntil(cache.put(cacheKey, response.clone()));
+    return response;
+  } catch (err) {
+    return new Response(
+      JSON.stringify({ live: false, channel, error: err.message }),
+      { status: 200, headers: corsHeaders }
+    );
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const corsHeaders = {
@@ -55,77 +253,10 @@ export default {
     }
 
     const url = new URL(request.url);
-    const channel = (url.searchParams.get("channel") || env.TWITCH_CHANNEL || "superbiamentis")
-      .trim()
-      .toLowerCase();
-
-    if (!env.TWITCH_CLIENT_ID || !env.TWITCH_CLIENT_SECRET) {
-      return new Response(
-        JSON.stringify({ live: false, channel, error: "Missing Twitch secrets" }),
-        { status: 500, headers: corsHeaders }
-      );
+    if (url.pathname === "/youtube" || url.pathname === "/youtube/") {
+      return handleYouTube(request, env, ctx, corsHeaders);
     }
 
-    // Check Cloudflare edge cache first (45s TTL) so bursts never hit Twitch rate limits
-    const cache = caches.default;
-    const cacheKey = new Request(`https://sm-twitch-live-cache.local/${channel}`);
-    const cached = await cache.match(cacheKey);
-    if (cached) {
-      return new Response(cached.body, {
-        status: cached.status,
-        headers: { ...corsHeaders, "X-Cache": "HIT" },
-      });
-    }
-
-    try {
-      const token = await getTwitchAppToken(env);
-      const streamRes = await fetch(
-        `https://api.twitch.tv/helix/streams?user_login=${encodeURIComponent(channel)}`,
-        {
-          headers: {
-            "Client-Id": env.TWITCH_CLIENT_ID,
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      if (!streamRes.ok) {
-        throw new Error(`Twitch Helix failed (${streamRes.status})`);
-      }
-
-      const streamJson = await streamRes.json();
-      const stream = Array.isArray(streamJson.data) && streamJson.data[0] ? streamJson.data[0] : null;
-
-      const payload = stream
-        ? {
-            live: true,
-            channel,
-            title: stream.title || "",
-            game: stream.game_name || "",
-            viewers: stream.viewer_count || 0,
-            startedAt: stream.started_at || null,
-          }
-        : {
-            live: false,
-            channel,
-          };
-
-      const response = new Response(JSON.stringify(payload), {
-        status: 200,
-        headers: {
-          ...corsHeaders,
-          "Cache-Control": "public, max-age=45",
-          "X-Cache": "MISS",
-        },
-      });
-
-      ctx.waitUntil(cache.put(cacheKey, response.clone()));
-      return response;
-    } catch (err) {
-      return new Response(
-        JSON.stringify({ live: false, channel, error: err.message }),
-        { status: 200, headers: corsHeaders }
-      );
-    }
+    return handleTwitchLive(request, env, ctx, corsHeaders);
   },
 };
