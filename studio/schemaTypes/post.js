@@ -3,7 +3,7 @@ import { resolveAuthor } from "./resolveAuthor";
 
 export const postType = defineType({
   name: "post",
-  title: "Post",
+  title: "Review",
   type: "document",
   fields: [
     defineField({
@@ -14,7 +14,6 @@ export const postType = defineType({
         list: [
           { title: "Gaming Reviews", value: "gaming-reviews" },
           { title: "Tech Reviews", value: "tech-reviews" },
-          { title: "Articles", value: "articles" },
         ],
         layout: "radio",
       },
@@ -43,7 +42,7 @@ export const postType = defineType({
       name: "category",
       title: "Category Tag",
       type: "string",
-      description: "Examples: FPS, Co-Op, RPG & Story, Indie, Mice & Keyboards, Audio & Mics, Monitors & GPUs, Streaming, Esports, Guides, Community",
+      description: "Gaming: FPS, Co-Op, RPG & Story, Indie | Tech: Mice & Keyboards, Audio & Mics, Monitors & GPUs",
       options: {
         list: [
           "FPS",
@@ -53,10 +52,6 @@ export const postType = defineType({
           "Mice & Keyboards",
           "Audio & Mics",
           "Monitors & GPUs",
-          "Streaming",
-          "Esports",
-          "Guides",
-          "Community",
         ],
       },
       validation: (Rule) => Rule.required(),
@@ -76,8 +71,7 @@ export const postType = defineType({
       name: "score",
       title: "Review Score (out of 10)",
       type: "number",
-      description: "For Gaming & Tech Reviews (e.g. 9.2). Automatically hidden for Articles.",
-      hidden: ({ document }) => document?.section === "articles",
+      description: "Score out of 10 (e.g. 9.2).",
       validation: (Rule) => Rule.min(0).max(10),
     }),
 
@@ -86,8 +80,7 @@ export const postType = defineType({
       title: "Short Final Verdict (Optional)",
       type: "text",
       rows: 2,
-      description: "1-2 punchy sentences shown in the highlighted verdict box at the end of a review.",
-      hidden: ({ document }) => document?.section === "articles",
+      description: "1-2 punchy sentences shown in the highlighted verdict box at the end of the review.",
     }),
 
     defineField({

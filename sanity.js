@@ -132,8 +132,6 @@ const SanityData = (function () {
     const defaultImg =
       (doc.section || fallbackSection) === "tech-reviews"
         ? "assets/card-tech.jpg"
-        : (doc.section || fallbackSection) === "articles"
-        ? "assets/card-articles.jpg"
         : "assets/card-gaming.jpg";
 
     return {
@@ -261,8 +259,8 @@ const SanityData = (function () {
       return { post: match, related };
     }
 
-    // Fallback: search across all sections if section param was omitted
-    const allSections = ["gaming-reviews", "tech-reviews", "articles"];
+    // Fallback: search across all review sections if section param was omitted
+    const allSections = ["gaming-reviews", "tech-reviews"];
     for (const sec of allSections) {
       if (sec === sectionKey) continue;
       const res = await fetchSectionPosts(sec);

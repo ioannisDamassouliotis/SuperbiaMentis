@@ -39,18 +39,8 @@ export default defineConfig({
                     S.initialValueTemplateItem("post-tech-review"),
                   ])
               ),
-            S.listItem()
-              .title("Articles")
-              .child(
-                S.documentList()
-                  .title("Articles")
-                  .filter('_type == "post" && section == "articles"')
-                  .initialValueTemplates([
-                    S.initialValueTemplateItem("post-article"),
-                  ])
-              ),
             S.divider(),
-            S.documentTypeListItem("post").title("All Posts"),
+            S.documentTypeListItem("post").title("All Reviews"),
           ]),
     }),
   ],
@@ -76,16 +66,6 @@ export default defineConfig({
         value: (_params, context) => ({
           section: "tech-reviews",
           category: "Mice & Keyboards",
-          author: resolveAuthor(context),
-        }),
-      },
-      {
-        id: "post-article",
-        title: "New Article",
-        schemaType: "post",
-        value: (_params, context) => ({
-          section: "articles",
-          category: "Community",
           author: resolveAuthor(context),
         }),
       },

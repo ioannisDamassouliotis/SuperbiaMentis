@@ -10,7 +10,6 @@
   const SECTION_LABELS = {
     "gaming-reviews": { label: "Gaming Reviews", href: "gaming-reviews.html" },
     "tech-reviews": { label: "Tech Reviews", href: "tech-reviews.html" },
-    articles: { label: "Articles", href: "articles.html" },
   };
 
   const navTwitch = document.getElementById("navTwitchBtn");

@@ -1344,7 +1344,7 @@ main {
     font-size: 0.82rem;
   }
 
-  .btn--nav span {
+  .btn--nav > span:not(.nav-live-pill) {
     display: none;
   }
 
@@ -3120,5 +3120,684 @@ main {
 
   .yt-side-card {
     grid-template-columns: 112px 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   RESPONSIVE TRAPEZOID HEADER, SM BURGER MENU & FLOATING BACK-TO-TOP BUTTON
+   ========================================================================== */
+.brand {
+  flex-shrink: 0;
+}
+
+.brand__name {
+  white-space: nowrap;
+}
+
+.site-nav {
+  gap: clamp(18px, 2vw, 28px);
+}
+
+.site-nav__link {
+  white-space: nowrap;
+}
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Burger button (hidden on wide desktop, revealed at <= 1080px) */
+.burger-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 11px;
+  border: 1px solid rgba(103, 215, 255, 0.34);
+  background: linear-gradient(135deg, rgba(103, 215, 255, 0.14), rgba(155, 92, 246, 0.18));
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, transform 0.25s var(--ease-out-expo);
+}
+
+.burger-btn:hover {
+  border-color: var(--sm-cyan);
+  box-shadow: 0 0 18px rgba(103, 215, 255, 0.3);
+}
+
+.burger-btn__line {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #67d7ff, #c4b5fd);
+  transition: transform 0.3s var(--ease-out-expo), opacity 0.2s ease, width 0.25s ease;
+  transform-origin: center;
+}
+
+.burger-btn.is-open {
+  border-color: var(--sm-cyan);
+  background: linear-gradient(135deg, rgba(103, 215, 255, 0.22), rgba(155, 92, 246, 0.28));
+  box-shadow: 0 0 22px rgba(103, 215, 255, 0.35);
+}
+
+.burger-btn.is-open .burger-btn__line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.burger-btn.is-open .burger-btn__line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.burger-btn.is-open .burger-btn__line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* SM-themed glass dropdown navigation drawer */
+.mobile-drawer__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 54;
+  background: rgba(4, 6, 15, 0.78);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.mobile-drawer__backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 74px;
+  left: 16px;
+  right: 16px;
+  z-index: 58;
+  max-width: 440px;
+  margin-left: auto;
+  opacity: 0;
+  transform: translateY(-14px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.36s var(--ease-out-expo);
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.mobile-drawer__panel {
+  padding: 12px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #0d1430 0%, #070b1c 100%);
+  border: 1px solid rgba(103, 215, 255, 0.36);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.8),
+    0 0 36px rgba(103, 215, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-drawer__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 13px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-out-expo);
+}
+
+.mobile-drawer__link:hover {
+  background: rgba(103, 215, 255, 0.09);
+  color: var(--text-primary);
+  transform: translateX(3px);
+}
+
+.mobile-drawer__link.is-current {
+  background: linear-gradient(135deg, rgba(103, 215, 255, 0.16), rgba(155, 92, 246, 0.18));
+  border-color: rgba(103, 215, 255, 0.36);
+  color: var(--text-primary);
+}
+
+.mobile-drawer__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(169, 180, 212, 0.35);
+  flex-shrink: 0;
+}
+
+.mobile-drawer__link.is-current .mobile-drawer__dot {
+  background: var(--sm-cyan);
+  box-shadow: 0 0 10px var(--sm-cyan);
+}
+
+.mobile-drawer__chevron {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  opacity: 0.45;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.mobile-drawer__link:hover .mobile-drawer__chevron,
+.mobile-drawer__link.is-current .mobile-drawer__chevron {
+  opacity: 1;
+  color: var(--sm-cyan);
+  transform: translateX(2px);
+}
+
+/* Tablets, iPads & narrow viewports (<= 1080px): keep ONLY brand + Twitch + burger */
+@media (max-width: 1080px) {
+  .site-nav {
+    display: none !important;
+  }
+
+  .burger-btn {
+    display: inline-flex;
+  }
+
+  .site-header {
+    padding: 0 14px;
+  }
+
+  .site-header__inner {
+    padding: 11px 42px 13px;
+  }
+
+  .site-header__inner::before {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 28px 100%);
+  }
+
+  .site-header__inner::after {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 27px) 100%, 27px 100%);
+  }
+}
+
+/* Phones (<= 560px): keep SM logo + SUPERBIA MENTIS + compact Twitch + Burger cleanly inside trapezoid */
+@media (max-width: 560px) {
+  .site-header {
+    padding: 0 6px;
+  }
+
+  .site-header__inner {
+    padding: 10px 24px 12px;
+    gap: 10px;
+  }
+
+  .site-header__inner::before {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 18px 100%);
+  }
+
+  .site-header__inner::after {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 17px) 100%, 17px 100%);
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand__logo {
+    width: 28px;
+    height: 25px;
+  }
+
+  .brand__name {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  .btn--nav {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .btn--nav > span:not(.nav-live-pill) {
+    display: none;
+  }
+
+  .btn--nav.is-live .nav-live-pill {
+    display: inline-flex;
+    max-width: 96px;
+    margin-left: 0;
+  }
+
+  .btn--nav.is-live .nav-live-pill__divider {
+    display: none;
+  }
+
+  .btn--nav.is-live .nav-live-pill__dot {
+    display: inline-block;
+  }
+
+  .btn--nav.is-live .nav-live-pill__text {
+    display: inline;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+  }
+
+  .burger-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .mobile-drawer {
+    top: 64px;
+    left: 12px;
+    right: 12px;
+  }
+}
+
+/* ==========================================================================
+   FLOATING BLUE "BACK TO TOP" ARROW BUTTON (BOTTOM-RIGHT)
+   ========================================================================== */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 55;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid rgba(186, 236, 255, 0.55);
+  background: linear-gradient(135deg, #67d7ff 0%, #38bdf8 55%, #3b82f6 100%);
+  color: #060916;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 10px 28px rgba(56, 189, 248, 0.38),
+    0 4px 14px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(16px) scale(0.88);
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.38s var(--ease-out-expo),
+    box-shadow 0.25s ease;
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    0 14px 36px rgba(103, 215, 255, 0.56),
+    0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.back-to-top:active {
+  transform: translateY(0) scale(0.96);
+}
+
+@media (max-width: 640px) {
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+}
+
+
+/* ==========================================================================
+   SOCIALS COMMAND CENTER (BENTO GRID — socials.html)
+   ========================================================================== */
+.socials-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 126px 28px 96px;
+}
+
+.socials-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 44px;
+}
+
+.socials-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.06;
+}
+
+.socials-hero__sub {
+  max-width: 680px;
+  font-size: 1.04rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.bento-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  background: linear-gradient(155deg, rgba(16, 22, 48, 0.84) 0%, rgba(9, 13, 30, 0.94) 100%);
+  border: 1px solid color-mix(in srgb, var(--bento-accent, #67d7ff) 24%, rgba(255, 255, 255, 0.08));
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  transition: transform 0.35s var(--ease-out-expo), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+a.bento-card:hover,
+a.bento-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--bento-accent, #67d7ff) 68%, #ffffff 10%);
+  box-shadow:
+    0 28px 66px rgba(0, 0, 0, 0.6),
+    0 0 38px color-mix(in srgb, var(--bento-accent, #67d7ff) 22%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+.bento-card--hero {
+  grid-column: span 2;
+  padding: 32px;
+  min-height: 280px;
+}
+
+.bento-card--contact {
+  grid-column: 1 / -1;
+  padding: 28px 32px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.bento-card__glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: -120px;
+  right: -90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--bento-accent, #67d7ff) 26%, transparent) 0%, transparent 70%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bento-card__top,
+.bento-card__body,
+.bento-card__footer,
+.bento-contact__left,
+.bento-contact__actions {
+  position: relative;
+  z-index: 1;
+}
+
+.bento-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bento-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--bento-accent, #67d7ff) 16%, rgba(6, 8, 18, 0.7));
+  border: 1px solid color-mix(in srgb, var(--bento-accent, #67d7ff) 42%, transparent);
+  color: var(--bento-accent, #67d7ff);
+  flex-shrink: 0;
+}
+
+.bento-card__icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.bento-card__handle {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bento-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.bento-card__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2vw, 1.65rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.bento-card__desc {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  line-height: 1.62;
+}
+
+.bento-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--bento-accent, var(--sm-cyan));
+}
+
+.bento-card__arrow {
+  font-size: 1rem;
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+a.bento-card:hover .bento-card__arrow {
+  transform: translate(3px, -3px);
+}
+
+/* Live Twitch Status Pill inside Twitch Hero Bento Card */
+.bento-status {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  align-self: flex-start;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.bento-status__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.bento-card--twitch.is-live {
+  border-color: rgba(255, 46, 76, 0.65);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52), 0 0 40px rgba(255, 46, 76, 0.18);
+}
+
+.bento-card--twitch.is-live .bento-status {
+  background: rgba(255, 46, 76, 0.18);
+  border-color: rgba(255, 46, 76, 0.6);
+  color: #ffd0d8;
+}
+
+.bento-card--twitch.is-live .bento-status__dot {
+  background: #ff2e4c;
+  box-shadow: 0 0 10px #ff2e4c;
+}
+
+/* Latest Upload Mini Preview inside YouTube Hero Bento Card */
+.bento-yt-preview {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(6, 8, 18, 0.65);
+  border: 1px solid rgba(255, 51, 85, 0.25);
+}
+
+.bento-yt-preview img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.bento-yt-preview__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bento-yt-preview__tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ff5c77;
+}
+
+.bento-yt-preview__title {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Contact Bento Card */
+.bento-contact__left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.bento-contact__eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--sm-cyan);
+  margin-bottom: 4px;
+}
+
+.bento-contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1040px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bento-card--contact {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .socials-main {
+    padding: 100px 18px 72px;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-card--hero {
+    grid-column: span 1;
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .bento-contact__left {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bento-contact__actions,
+  .bento-contact__actions .btn {
+    width: 100%;
   }
 }

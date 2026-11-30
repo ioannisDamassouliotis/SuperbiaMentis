@@ -46,12 +46,12 @@ const SITE_CONFIG = {
     name: "Superbia Mentis",
     eyebrow: "TWITCH STREAMER COLLECTIVE",
     heroVideoFile: "hero-clip.mp4", // Drop your 10s highlight clip in the SMsite folder with this filename!
-    homeWelcomeEyebrow: "REVIEWS · HARDWARE · ARTICLES",
+    homeWelcomeEyebrow: "REVIEWS · HARDWARE · COMMUNITY",
     homeWelcomeTitle: "Welcome to Superbia Mentis",
     homeWelcomeLead:
-      "Honest game reviews, creator-tested tech breakdowns, deep-dive gaming articles, and live team chaos—built by streamers for players.",
+      "Honest game reviews, creator-tested tech breakdowns, and live team chaos—built by streamers for players.",
     homeHubIntro:
-      "A creator-driven hub built to cut through the noise. Dive into unfiltered game verdicts, battle-tested gear reviews, sharp gaming essays, and the six Twitch streamers behind the Superbia Mentis channel.",
+      "A creator-driven hub built to cut through the noise. Dive into unfiltered game verdicts, battle-tested gear reviews, connect across all our socials, and meet the six Twitch streamers behind the Superbia Mentis channel.",
     lead: "A streamer community built by streamers—bringing distinct voices together for unforgettable team broadcasts.",
     aboutUs:
       "Superbia Mentis was born from a simple idea: streaming is better together. We're a tight-knit crew of individual Twitch creators who team up on the Superbia Mentis channel to host collaborative events, chaotic co-op nights, tournaments, and community-first live shows. Every creator brings their own spark—and together, we turn every stream into an event.",
@@ -90,14 +90,14 @@ const SITE_CONFIG = {
       accentB: "#9B5CF6",
     },
     {
-      id: "articles",
+      id: "socials",
       index: "03",
-      title: "ARTICLES",
-      badge: "EDITORIAL",
-      tagline: "Meta breakdowns, esports stories, and creator culture deep dives.",
-      cta: "Read Articles",
-      href: "articles.html",
-      image: "assets/card-articles.jpg",
+      title: "SOCIALS",
+      badge: "CONNECT",
+      tagline: "Follow Superbia Mentis on Twitch, YouTube, Discord, TikTok, Instagram & Facebook.",
+      cta: "Open Social Hub",
+      href: "socials.html",
+      image: "assets/card-socials.jpg",
       accentA: "#6C7BFF",
       accentB: "#A855F7",
     },
@@ -114,6 +114,88 @@ const SITE_CONFIG = {
       accentB: "#9B5CF6",
     },
   ],
+
+  /**
+   * Official Superbia Mentis Socials (powers socials.html Bento Command Center)
+   * Swap any dummy URLs below with your real links anytime!
+   */
+  socials: {
+    eyebrow: "SUPERBIA MENTIS · COMMAND CENTER",
+    subtitle:
+      "Every official Superbia Mentis channel in one place—catch live squad nights, watch our latest reviews, and hang out with the community.",
+    contactTitle: "Business, Sponsorships & Collabs",
+    contactDesc:
+      "Want to partner with Superbia Mentis, send hardware for a creator-tested review, or pitch a collab event? Reach us directly.",
+    contactEmail: "contact@superbiamentis.com",
+    platforms: [
+      {
+        id: "twitch",
+        name: "Twitch",
+        handle: "twitch.tv/superbiamentis",
+        url: "https://www.twitch.tv/superbiamentis",
+        description:
+          "The home of full-squad broadcasts, community game nights, tournaments, and live events.",
+        cta: "Watch on Twitch",
+        accent: "#9B5CF6",
+        featured: true,
+      },
+      {
+        id: "youtube",
+        name: "YouTube",
+        handle: "Superbia Mentis",
+        url: "https://www.youtube.com/channel/UCxu-jZnqRgnsKU0Nb38H3mQ",
+        description:
+          "Edited gaming reviews, creator-tested tech hardware breakdowns, and best-of squad highlights.",
+        cta: "Subscribe on YouTube",
+        accent: "#FF3355",
+        featured: true,
+      },
+      {
+        id: "discord",
+        name: "Discord",
+        handle: "SM Community",
+        url: "https://discord.gg/superbiamentis_dummy",
+        description:
+          "Jump into voice lobbies, vote on upcoming reviews, and hang out with the squad off-stream.",
+        cta: "Join the Server",
+        accent: "#5865F2",
+        featured: false,
+      },
+      {
+        id: "tiktok",
+        name: "TikTok",
+        handle: "@superbiamentis",
+        url: "https://www.tiktok.com/@superbiamentis_dummy",
+        description:
+          "Daily clutch clips, chaotic team moments, and quick-fire 60-second review verdicts.",
+        cta: "Follow on TikTok",
+        accent: "#25F4EE",
+        featured: false,
+      },
+      {
+        id: "instagram",
+        name: "Instagram",
+        handle: "@superbiamentis",
+        url: "https://www.instagram.com/superbiamentis_dummy",
+        description:
+          "Stream schedules, event announcements, setup showcases, and behind-the-scenes drops.",
+        cta: "Follow on Instagram",
+        accent: "#E1306C",
+        featured: false,
+      },
+      {
+        id: "facebook",
+        name: "Facebook",
+        handle: "/superbiamentis",
+        url: "https://www.facebook.com/superbiamentis_dummy",
+        description:
+          "Community updates, live event reminders, and full review shares on Facebook.",
+        cta: "Follow on Facebook",
+        accent: "#3B82F6",
+        featured: false,
+      },
+    ],
+  },
 
   /**
    * Streamer order: Dets -> Biller -> Bunnyvixeh -> BAZ1NGA -> howlingW -> ev3liinaa
@@ -350,81 +432,6 @@ const SITE_CONFIG = {
           author: "BAZ1NGA",
           date: "Oct 2026",
           readTime: "7 min read",
-          image: "assets/card-tech.jpg",
-        },
-      ],
-    },
-
-    articles: {
-      eyebrow: "SUPERBIA MENTIS · ARTICLES",
-      title: "Articles & Deep Dives",
-      subtitle:
-        "Opinion pieces, esports breakdowns, streaming guides, and behind-the-scenes stories from the Superbia Mentis collective.",
-      categories: ["All", "Streaming", "Esports", "Guides", "Community"],
-      items: [
-        {
-          id: "art-1",
-          category: "Community",
-          score: null,
-          title: "Why We Built Superbia Mentis: The Case for Streamer Collectives",
-          excerpt:
-            "Streaming solo can feel like shouting into the void. Here's how five creators pooled their strengths to build shared shows and lasting community energy.",
-          body: [
-            "Every streamer knows the grind of going live alone week after week. Superbia Mentis started from late-night lobbies where we realized our best moments never happened solo—they happened when our personalities collided.",
-            "By building a shared home channel alongside our individual streams, viewers discover new voices naturally, and every collaborative event feels like a proper live production.",
-            "This site—our reviews, tech guides, articles, and roster hub—is the next chapter of that shared vision.",
-          ],
-          author: "Superbia Mentis Team",
-          date: "Nov 2026",
-          readTime: "5 min read",
-          image: "assets/card-roster.jpg",
-        },
-        {
-          id: "art-2",
-          category: "Esports",
-          score: null,
-          title: "How Five-Stack Comms Separate Good Squads from Great Teams",
-          excerpt:
-            "Less clutter, faster callouts, and keeping tilt out of Discord—practical habits borrowed from Tier-1 rosters.",
-          body: [
-            "Most ranked losses aren't decided by aim; they collapse the moment three teammates talk over a clutch player at once. Clear role separation—one voice calling macro rotations, brief crisp info from everyone else—instantly stabilizes tough rounds.",
-            "Just as important is resetting tone between rounds. Keeping laughs alive without losing focus is the secret sauce behind every comeback.",
-          ],
-          author: "Biller",
-          date: "Nov 2026",
-          readTime: "6 min read",
-          image: "assets/card-gaming.jpg",
-        },
-        {
-          id: "art-3",
-          category: "Streaming",
-          score: null,
-          title: "Building a Welcoming Twitch Chat Without Killing the Hype",
-          excerpt:
-            "How smart moderation, inside jokes, and genuine interaction turn drive-by viewers into regulars who never miss a squad night.",
-          body: [
-            "A thriving chat balances chaotic fun with clear boundaries. Set the vibe early, celebrate lurkers and regulars alike, and give your community shared moments to rally around.",
-            "When chat feels like part of the team rather than an audience behind glass, every broadcast gains its own heartbeat.",
-          ],
-          author: "Bunnyvixeh",
-          date: "Oct 2026",
-          readTime: "4 min read",
-          image: "assets/card-articles.jpg",
-        },
-        {
-          id: "art-4",
-          category: "Guides",
-          score: null,
-          title: "OBS Crisp 1080p60 Settings for Fast-Motion FPS Streams",
-          excerpt:
-            "Eliminate pixelation during high-speed gunfights with clean encoder tuning, audio ducking, and zero-bloat scene layouts.",
-          body: [
-            "Fast shooters punish sloppy bitrates. Using NVENC with P5/P6 presets, Look-ahead tuned cleanly for FPS motion, and proper keyframe intervals keeps foliage and flicks crisp even within Twitch's bitrate cap.",
-            "Pair that with lightweight browser sources so your frame times stay locked while streaming and gaming on a single PC.",
-          ],
-          author: "howlingW",
-          date: "Oct 2026",
-          readTime: "6 min read",
           image: "assets/card-tech.jpg",
         },
       ],
