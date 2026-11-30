@@ -299,7 +299,168 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. SUBTLE INTERACTIVE 3D TILT ON HERO SM LOGO (DESKTOP ONLY)
+     5. ONE-ROLL / SINGLE-STEP CARD NAVIGATION (DESKTOP WHEEL & KEYBOARD)
+     One wheel notch smoothly glides to the next or previous streamer card.
+     ------------------------------------------------------------------------ */
+  function initOneRollNavigation() {
+    const sections = Array.from(document.querySelectorAll(".section-track"));
+    if (sections.length < 2) return;
+
+    const ANIMATION_MS = 620;
+    const COOLDOWN_MS = 160;
+    let isLocked = false;
+    let unlockTimer = null;
+    let rafId = null;
+
+    function isDesktopSnapEnabled() {
+      return window.innerWidth > 860;
+    }
+
+    function getCurrentIndex() {
+      const vh = window.innerHeight || 1;
+      const viewportCenter = vh * 0.5;
+      let closestIdx = 0;
+      let bestDist = Infinity;
+
+      sections.forEach((sec, idx) => {
+        const rect = sec.getBoundingClientRect();
+        const secCenter = rect.top + rect.height * 0.5;
+        const dist = Math.abs(secCenter - viewportCenter);
+        if (dist < bestDist) {
+          bestDist = dist;
+          closestIdx = idx;
+        }
+      });
+
+      return closestIdx;
+    }
+
+    function getTargetScrollY(idx) {
+      const sec = sections[idx];
+      const vh = window.innerHeight || 1;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+
+      if (idx === 0) return 0;
+      if (idx === sections.length - 1) return maxScroll;
+
+      const rect = sec.getBoundingClientRect();
+      const docTop = window.scrollY + rect.top;
+      // Center the section vertically, with a slight downward nudge for the top trapezoid bar
+      const centered = docTop + rect.height * 0.5 - vh * 0.5 - 18;
+      return Math.min(Math.max(centered, 0), maxScroll);
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function glideToIndex(targetIdx) {
+      const clampedIdx = Math.min(Math.max(targetIdx, 0), sections.length - 1);
+      const targetY = getTargetScrollY(clampedIdx);
+
+      if (prefersReducedMotion) {
+        window.scrollTo(0, targetY);
+        return;
+      }
+
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (unlockTimer) window.clearTimeout(unlockTimer);
+
+      const startY = window.scrollY;
+      const distance = targetY - startY;
+      if (Math.abs(distance) < 4) return;
+
+      isLocked = true;
+      const htmlEl = document.documentElement;
+      htmlEl.style.scrollBehavior = "auto";
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / ANIMATION_MS, 1);
+        const eased = easeInOutCubic(progress);
+        window.scrollTo(0, startY + distance * eased);
+
+        if (progress < 1) {
+          rafId = window.requestAnimationFrame(step);
+        } else {
+          rafId = null;
+          htmlEl.style.scrollBehavior = "";
+          unlockTimer = window.setTimeout(() => {
+            isLocked = false;
+          }, COOLDOWN_MS);
+        }
+      }
+
+      rafId = window.requestAnimationFrame(step);
+    }
+
+    // Single mouse-wheel roll -> switch exactly one section
+    window.addEventListener(
+      "wheel",
+      (e) => {
+        if (!isDesktopSnapEnabled() || e.ctrlKey) return;
+        if (Math.abs(e.deltaY) < 8) return;
+
+        e.preventDefault();
+        if (isLocked) return;
+
+        const dir = e.deltaY > 0 ? 1 : -1;
+        const currentIdx = getCurrentIndex();
+        const nextIdx = currentIdx + dir;
+
+        if (nextIdx >= 0 && nextIdx < sections.length) {
+          glideToIndex(nextIdx);
+        }
+      },
+      { passive: false }
+    );
+
+    // Keyboard navigation (ArrowDown/Up, PageDown/Up, Home/End)
+    window.addEventListener("keydown", (e) => {
+      if (!isDesktopSnapEnabled()) return;
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      if (e.key === "ArrowDown" || e.key === "PageDown") {
+        e.preventDefault();
+        if (!isLocked) glideToIndex(getCurrentIndex() + 1);
+      } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+        e.preventDefault();
+        if (!isLocked) glideToIndex(getCurrentIndex() - 1);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        glideToIndex(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        glideToIndex(sections.length - 1);
+      }
+    });
+
+    // Smoothly route internal roster anchors (rail dots, squad chips, Meet the Streamers, Back to top)
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link || !isDesktopSnapEnabled()) return;
+
+      const hash = link.getAttribute("href");
+      if (!hash || hash === "#") return;
+
+      let targetIdx = -1;
+      if (hash === "#roster") {
+        targetIdx = 1; // First streamer (Dets)
+      } else {
+        targetIdx = sections.findIndex((s) => `#${s.id}` === hash);
+      }
+
+      if (targetIdx !== -1) {
+        e.preventDefault();
+        glideToIndex(targetIdx);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. SUBTLE INTERACTIVE 3D TILT ON HERO SM LOGO (DESKTOP ONLY)
      ------------------------------------------------------------------------ */
   function initHeroTilt() {
     if (prefersReducedMotion || window.matchMedia("(pointer: coarse)").matches) return;
@@ -329,5 +490,6 @@
   renderStreamers();
   buildRosterRail();
   initScrollChoreography();
+  initOneRollNavigation();
   initHeroTilt();
 })();
