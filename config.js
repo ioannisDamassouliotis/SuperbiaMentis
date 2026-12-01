@@ -39,6 +39,7 @@ const SITE_CONFIG = {
     channelId: "UCxu-jZnqRgnsKU0Nb38H3mQ",
     uploadsPlaylistId: "UULFxu-jZnqRgnsKU0Nb38H3mQ",
     endpointUrl: "https://sm-twitch-live.ioannisdamassouliotis.workers.dev/youtube",
+    liveEndpointUrl: "https://sm-twitch-live.ioannisdamassouliotis.workers.dev/youtube-live",
     maxVideos: 4,
   },
 

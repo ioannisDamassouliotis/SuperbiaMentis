@@ -15,14 +15,15 @@
     const header = document.getElementById("siteHeader");
     const inner = header && header.querySelector(".site-header__inner");
     const nav = inner && inner.querySelector(".site-nav");
-    const twitchBtn = document.getElementById("navTwitchBtn");
-    if (!header || !inner || !nav || !twitchBtn) return;
+    const channelControl =
+      document.getElementById("navChannelSplit") || document.getElementById("navTwitchBtn");
+    if (!header || !inner || !nav || !channelControl) return;
 
-    // Group Twitch CTA + Burger toggle on the right side of the trapezoid bar
+    // Group Channel Split Pill + Burger toggle on the right side of the trapezoid bar
     const actions = document.createElement("div");
     actions.className = "header-actions";
-    twitchBtn.parentNode.insertBefore(actions, twitchBtn);
-    actions.appendChild(twitchBtn);
+    channelControl.parentNode.insertBefore(actions, channelControl);
+    actions.appendChild(channelControl);
 
     const burgerBtn = document.createElement("button");
     burgerBtn.type = "button";

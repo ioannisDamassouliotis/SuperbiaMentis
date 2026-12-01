@@ -4,9 +4,10 @@
  * Paste this file into your Cloudflare Worker (sm-twitch-live) -> Edit code -> Deploy.
  *
  * Routes:
- *   GET /          -> Twitch live status for superbiamentis (45s cache)
- *   GET /youtube   -> Latest regular uploaded YouTube videos via UULF feed,
- *                     automatically excluding livestreams and Shorts (10m cache)
+ *   GET /             -> Twitch live status for superbiamentis (45s cache)
+ *   GET /youtube      -> Latest regular uploaded YouTube videos via UULF feed,
+ *                        automatically excluding livestreams and Shorts (10m cache)
+ *   GET /youtube-live -> Checks if the YouTube channel is currently live (60s cache, no API key)
  *
  * Required Secrets (already configured in Cloudflare Worker Settings):
  *   TWITCH_CLIENT_ID
@@ -239,6 +240,95 @@ async function handleTwitchLive(request, env, ctx, corsHeaders) {
   }
 }
 
+async function handleYouTubeLive(request, env, ctx, corsHeaders) {
+  const url = new URL(request.url);
+  const channelId = (url.searchParams.get("channelId") || env.YOUTUBE_CHANNEL_ID || DEFAULT_YOUTUBE_CHANNEL_ID).trim();
+
+  const cache = caches.default;
+  const cacheKey = new Request(`https://sm-youtube-live-cache.local/${channelId}`);
+  const cached = await cache.match(cacheKey);
+  if (cached) {
+    return new Response(cached.body, {
+      status: cached.status,
+      headers: { ...corsHeaders, "X-Cache": "HIT" },
+    });
+  }
+
+  const fallbackUrl = `https://www.youtube.com/channel/${channelId}/live`;
+
+  try {
+    const ytRes = await fetch(fallbackUrl, {
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9",
+        // Bypass EU consent wall on European Cloudflare edge nodes
+        Cookie: "SOCS=CAESHAgBEhJnd3NfMjAyMzA4MTAtMF9SQzIaAmVuIAEaBgiAo_CmBg; CONSENT=YES+1",
+      },
+      redirect: "follow",
+    });
+
+    if (!ytRes.ok) {
+      throw new Error(`YouTube live page returned ${ytRes.status}`);
+    }
+
+    const html = await ytRes.text();
+
+    // "isLiveNow":true appears strictly when a broadcast is actively live (not merely scheduled)
+    const isLive =
+      html.includes('"isLiveNow":true') ||
+      html.includes('\\"isLiveNow\\":true');
+
+    let videoId = null;
+    let title = "";
+
+    if (isLive) {
+      const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})"/);
+      const videoIdMatch = canonicalMatch || html.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
+      if (videoIdMatch) videoId = videoIdMatch[1];
+
+      const titleMatch = html.match(/<meta\s+name="title"\s+content="([^"]+)"/);
+      if (titleMatch) title = decodeXmlEntities(titleMatch[1]);
+    }
+
+    const payload = isLive
+      ? {
+          live: true,
+          channelId,
+          videoId,
+          title,
+          url: videoId ? `https://www.youtube.com/watch?v=${videoId}` : fallbackUrl,
+        }
+      : {
+          live: false,
+          channelId,
+          url: `https://www.youtube.com/channel/${channelId}`,
+        };
+
+    const response = new Response(JSON.stringify(payload), {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Cache-Control": "public, max-age=60",
+        "X-Cache": "MISS",
+      },
+    });
+
+    ctx.waitUntil(cache.put(cacheKey, response.clone()));
+    return response;
+  } catch (err) {
+    return new Response(
+      JSON.stringify({
+        live: false,
+        channelId,
+        url: `https://www.youtube.com/channel/${channelId}`,
+        error: err.message,
+      }),
+      { status: 200, headers: corsHeaders }
+    );
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const corsHeaders = {
@@ -255,6 +345,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/youtube" || url.pathname === "/youtube/") {
       return handleYouTube(request, env, ctx, corsHeaders);
+    }
+    if (url.pathname === "/youtube-live" || url.pathname === "/youtube-live/") {
+      return handleYouTubeLive(request, env, ctx, corsHeaders);
     }
 
     return handleTwitchLive(request, env, ctx, corsHeaders);

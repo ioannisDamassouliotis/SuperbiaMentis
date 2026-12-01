@@ -3821,3 +3821,262 @@ a.bento-card:hover .bento-card__arrow {
     width: 100%;
   }
 }
+
+
+/* ==========================================================================
+   SYMMETRICAL ANGULAR ESPORTS SPLIT BAR: TWITCH / YOUTUBE (MATCHES TRAPEZOID)
+   ========================================================================== */
+.channel-split {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  height: 38px;
+  isolation: isolate;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.38));
+  transition: filter 0.3s ease;
+}
+
+/* Outer glowing cyan-violet chamfered parallelogram border */
+.channel-split::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(155, 92, 246, 0.65) 0%,
+    rgba(103, 215, 255, 0.72) 50%,
+    rgba(255, 46, 76, 0.65) 100%
+  );
+  transition: background 0.35s ease;
+}
+
+/* Inner frosted dark obsidian shell */
+.channel-split::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  clip-path: polygon(9.5px 0, 100% 0, calc(100% - 9.5px) 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(13, 18, 40, 0.96) 0%, rgba(8, 11, 26, 0.96) 100%);
+}
+
+.channel-split:hover {
+  filter: drop-shadow(0 0 16px rgba(103, 215, 255, 0.28));
+}
+
+.channel-split:has(.channel-split__half--twitch:hover) {
+  filter: drop-shadow(0 0 20px rgba(155, 92, 246, 0.55));
+}
+
+.channel-split:has(.channel-split__half--youtube:hover) {
+  filter: drop-shadow(0 0 18px rgba(255, 42, 72, 0.42));
+}
+
+.channel-split.has-live {
+  filter: drop-shadow(0 0 18px rgba(255, 46, 76, 0.36));
+}
+
+.channel-split.has-live::before {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 46, 76, 0.85) 0%,
+    rgba(103, 215, 255, 0.85) 50%,
+    rgba(255, 46, 76, 0.85) 100%
+  );
+}
+
+/* Shared angular half geometry */
+.channel-split__half {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #e6ecff;
+  white-space: nowrap;
+  transition:
+    background 0.28s ease,
+    color 0.25s ease,
+    padding 0.35s var(--ease-out-expo);
+}
+
+/* Left half (Twitch) — slanted cleanly on both left outer edge and right center slash */
+.channel-split__half--twitch {
+  padding: 0 18px 0 18px;
+  margin-right: -6px;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.channel-split__half--twitch:hover {
+  background: linear-gradient(135deg, rgba(145, 70, 255, 0.42) 0%, rgba(103, 215, 255, 0.16) 100%);
+  color: #ffffff;
+}
+
+/* Right half (YouTube) — exact mirror of Twitch: icon on outer right, dimmer red brighter on right & darker toward center */
+.channel-split__half--youtube {
+  flex-direction: row-reverse;
+  padding: 0 18px 0 18px;
+  margin-left: -6px;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.channel-split__half--youtube:hover {
+  background: linear-gradient(225deg, rgba(255, 42, 72, 0.36) 0%, rgba(120, 18, 40, 0.12) 100%);
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 42, 72, 0.55);
+}
+
+.channel-split__half--twitch:hover {
+  text-shadow: 0 0 12px rgba(168, 85, 247, 0.85);
+}
+
+.channel-split__half--twitch .icon-twitch {
+  width: 15px;
+  height: 15px;
+  color: #c4b5fd;
+  transition: color 0.25s ease, filter 0.25s ease, transform 0.25s var(--ease-out-expo);
+}
+
+.channel-split__half--twitch:hover .icon-twitch,
+.channel-split__half--twitch.is-live .icon-twitch {
+  color: #ffffff;
+  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.85));
+  transform: scale(1.06);
+}
+
+.icon-yt-nav {
+  width: 17px;
+  height: 17px;
+  fill: #ff4762;
+  flex-shrink: 0;
+  transition: fill 0.25s ease, filter 0.25s ease, transform 0.25s var(--ease-out-expo);
+}
+
+.channel-split__half--youtube:hover .icon-yt-nav,
+.channel-split__half--youtube.is-live .icon-yt-nav {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 8px rgba(255, 42, 72, 0.72));
+  transform: scale(1.06);
+}
+
+/* Glowing cyan-violet "/" diagonal slash right through the exact center */
+.channel-split__slash {
+  position: relative;
+  z-index: 3;
+  width: 2px;
+  height: calc(100% - 2px);
+  margin: 1px 0;
+  transform: skewX(-14.8deg);
+  background: linear-gradient(180deg, #67d7ff 0%, #9b5cf6 100%);
+  box-shadow: 0 0 10px rgba(103, 215, 255, 0.75);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.channel-split__label {
+  transition: opacity 0.2s ease;
+}
+
+/* Smoothly expanding red-dot + NOW LIVE indicator */
+.channel-split__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 0;
+  opacity: 0;
+  margin-left: -7px;
+  overflow: hidden;
+  transition:
+    max-width 0.45s var(--ease-out-expo),
+    opacity 0.3s ease 0.06s,
+    margin-left 0.4s var(--ease-out-expo);
+}
+
+/* Active LIVE half swaps its static platform label for glowing crimson NOW LIVE */
+.channel-split__half.is-live .channel-split__label {
+  display: none;
+}
+
+.channel-split__half.is-live .channel-split__live {
+  max-width: 96px;
+  opacity: 1;
+  margin-left: 1px;
+}
+
+.channel-split__half--youtube .channel-split__live {
+  margin-left: 0;
+  margin-right: -7px;
+  transition:
+    max-width 0.45s var(--ease-out-expo),
+    opacity 0.3s ease 0.06s,
+    margin-right 0.4s var(--ease-out-expo);
+}
+
+.channel-split__half--youtube.is-live .channel-split__live {
+  margin-left: 0;
+  margin-right: 1px;
+}
+
+.channel-split__half--twitch.is-live {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.42) 0%, rgba(255, 46, 76, 0.34) 100%);
+  color: #ffffff;
+}
+
+.channel-split__half--youtube.is-live {
+  background: linear-gradient(225deg, rgba(255, 42, 72, 0.42) 0%, rgba(120, 18, 40, 0.22) 100%);
+  color: #ffffff;
+}
+
+.channel-split .nav-live-pill__text {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: #ffe2e7;
+}
+
+/* Tablet / Phone responsiveness: clean compact angular split */
+@media (max-width: 680px) {
+  .channel-split {
+    height: 36px;
+  }
+
+  .channel-split__label {
+    display: none;
+  }
+
+  .channel-split__half--twitch,
+  .channel-split__half--youtube {
+    padding: 0 14px;
+  }
+
+  .channel-split__half.is-live .channel-split__live {
+    max-width: 82px;
+  }
+
+  .channel-split .nav-live-pill__text {
+    font-size: 0.64rem;
+    letter-spacing: 0.07em;
+  }
+}
+
+@media (max-width: 460px) {
+  .channel-split__half--twitch,
+  .channel-split__half--youtube {
+    padding: 0 12px;
+    gap: 5px;
+  }
+
+  .channel-split.both-live .nav-live-pill__text {
+    display: none;
+  }
+
+  .channel-split.both-live .channel-split__half.is-live .channel-split__live {
+    max-width: 14px;
+  }
+}
