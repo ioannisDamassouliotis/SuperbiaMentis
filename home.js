@@ -215,7 +215,7 @@
               <span class="yt-side-card__title">${escapeHtml(vid.title)}</span>
             </div>
           `;
-          btn.addEventListener("click", () => mountFeatured(i, true));
+          btn.addEventListener("click", () => mountFeatured(i, false));
           listEl.appendChild(btn);
         });
       }

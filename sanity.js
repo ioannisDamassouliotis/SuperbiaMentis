@@ -134,12 +134,18 @@ const SanityData = (function () {
         ? "assets/card-tech.jpg"
         : "assets/card-gaming.jpg";
 
+    const hasValidScore =
+      doc.score !== null &&
+      doc.score !== undefined &&
+      String(doc.score).trim() !== "" &&
+      !Number.isNaN(Number(doc.score));
+
     return {
       id: doc.slug || doc._id,
       slug: doc.slug || doc._id,
       section: doc.section || fallbackSection,
       category: doc.category || "General",
-      score: doc.score !== null && doc.score !== undefined && doc.score !== "" ? String(doc.score) : null,
+      score: hasValidScore ? String(doc.score) : null,
       title: doc.title || "Untitled Post",
       excerpt: doc.excerpt || "",
       body: doc.body || [],

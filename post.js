@@ -112,18 +112,35 @@
       videoWrap.hidden = false;
     }
 
-    if (post.score) {
-      const scoreBox = document.getElementById("postScoreBox");
+    const hasScore =
+      post.score !== null &&
+      post.score !== undefined &&
+      String(post.score).trim() !== "" &&
+      !Number.isNaN(Number(post.score));
+
+    const scoreBox = document.getElementById("postScoreBox");
+    if (hasScore) {
       document.getElementById("postScoreValue").textContent = post.score;
       scoreBox.hidden = false;
+    } else {
+      scoreBox.hidden = true;
     }
 
     document.getElementById("postBody").innerHTML = SanityData.portableTextToHtml(post.body);
 
-    if (post.score && post.verdict) {
+    const verdictBox = document.getElementById("verdictBox");
+    const verdictScoreWrap = document.getElementById("verdictScoreWrap");
+    if (post.verdict && post.verdict.trim()) {
       document.getElementById("verdictText").textContent = post.verdict;
-      document.getElementById("verdictScore").textContent = post.score;
-      document.getElementById("verdictBox").hidden = false;
+      if (hasScore && verdictScoreWrap) {
+        document.getElementById("verdictScore").textContent = post.score;
+        verdictScoreWrap.hidden = false;
+      } else if (verdictScoreWrap) {
+        verdictScoreWrap.hidden = true;
+      }
+      verdictBox.hidden = false;
+    } else {
+      verdictBox.hidden = true;
     }
 
     // Render related posts

@@ -58,7 +58,7 @@ const SITE_CONFIG = {
     outroText:
       "Catch our individual streams throughout the week, then tune in to the Superbia Mentis channel when the whole roster links up for full-squad chaos, special events, and community nights.",
     twitchUrl: "https://www.twitch.tv/superbiamentis",
-    discordUrl: "https://discord.gg/superbiamentis_dummy",
+    discordUrl: "https://discord.gg/ZPZ8wG2Puh",
   },
 
   /**
@@ -94,7 +94,7 @@ const SITE_CONFIG = {
       index: "03",
       title: "SOCIALS",
       badge: "CONNECT",
-      tagline: "Follow Superbia Mentis on Twitch, YouTube, Discord, TikTok, Instagram & Facebook.",
+      tagline: "Follow Superbia Mentis on Twitch, YouTube, Discord, TikTok & Instagram.",
       cta: "Open Social Hub",
       href: "socials.html",
       image: "assets/card-socials.jpg",
@@ -154,7 +154,7 @@ const SITE_CONFIG = {
         id: "discord",
         name: "Discord",
         handle: "SM Community",
-        url: "https://discord.gg/superbiamentis_dummy",
+        url: "https://discord.gg/ZPZ8wG2Puh",
         description:
           "Jump into voice lobbies, vote on upcoming reviews, and hang out with the squad off-stream.",
         cta: "Join the Server",
@@ -165,7 +165,7 @@ const SITE_CONFIG = {
         id: "tiktok",
         name: "TikTok",
         handle: "@superbiamentis",
-        url: "https://www.tiktok.com/@superbiamentis_dummy",
+        url: "https://www.tiktok.com/@superbiamentis",
         description:
           "Daily clutch clips, chaotic team moments, and quick-fire 60-second review verdicts.",
         cta: "Follow on TikTok",
@@ -175,23 +175,12 @@ const SITE_CONFIG = {
       {
         id: "instagram",
         name: "Instagram",
-        handle: "@superbiamentis",
-        url: "https://www.instagram.com/superbiamentis_dummy",
+        handle: "@superbia.mentis",
+        url: "https://www.instagram.com/superbia.mentis/",
         description:
           "Stream schedules, event announcements, setup showcases, and behind-the-scenes drops.",
         cta: "Follow on Instagram",
         accent: "#E1306C",
-        featured: false,
-      },
-      {
-        id: "facebook",
-        name: "Facebook",
-        handle: "/superbiamentis",
-        url: "https://www.facebook.com/superbiamentis_dummy",
-        description:
-          "Community updates, live event reminders, and full review shares on Facebook.",
-        cta: "Follow on Facebook",
-        accent: "#3B82F6",
         featured: false,
       },
     ],
